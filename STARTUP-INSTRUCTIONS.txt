@@ -1,0 +1,93 @@
+🚀 DÉMARRAGE RAPIDE DE TOUS LES SERVICES
+===========================================
+
+✅ DOCKER COMPOSE - DÉMARRÉ
+   - Prometheus: http://localhost:9090
+   - Grafana: http://localhost:3000 (admin/admin)
+
+Prochaines étapes:
+
+1️⃣ EUREKA SERVER - Démarrer dans un NOUVEAU terminal PowerShell:
+   cd "C:\Users\mousaab\Desktop\TPS\Etude-de-cas-Clients-Synchrones-RestTemplate-vs-Feign-vs-WebClient-avec-Eureka\eureka-server"
+   mvn clean package -DskipTests
+   java -jar target/eureka-server-0.0.1-SNAPSHOT.jar
+
+   ✅ Eureka Dashboard: http://localhost:8761
+
+2️⃣ SERVICE-VOITURE - Démarrer dans un NOUVEAU terminal PowerShell:
+   cd "C:\Users\mousaab\Desktop\TPS\Etude-de-cas-Clients-Synchrones-RestTemplate-vs-Feign-vs-WebClient-avec-Eureka\service-voiture"
+   mvn clean package -DskipTests
+   java -jar target/service-voiture-0.0.1-SNAPSHOT.jar
+
+   ✅ Port: 8081
+
+3️⃣ SERVICE-CLIENT - Démarrer dans un NOUVEAU terminal PowerShell:
+   cd "C:\Users\mousaab\Desktop\TPS\Etude-de-cas-Clients-Synchrones-RestTemplate-vs-Feign-vs-WebClient-avec-Eureka\service-client"
+   mvn clean package -DskipTests
+   java -jar target/service-client-0.0.1-SNAPSHOT.jar
+
+   ✅ Port: 8080
+
+4️⃣ CONFIGURER GRAFANA:
+   - URL: http://localhost:3000
+   - Login: admin / admin
+   - Aller à: Configuration → Data Sources
+   - Vérifier que Prometheus est configuré et connecté (Status: Green)
+   - Créer un Dashboard avec les panneaux (voir QUICK-START.md)
+
+5️⃣ LANCER JMETER:
+   & "C:\Users\mousaab\Downloads\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\jmeter.bat"
+
+   Puis:
+   - File → Open → test_plan.jmx
+   - Configurer les threads (10, 50, 100, 200 utilisateurs)
+   - Clic sur Run (▶️)
+   - Observer Grafana en temps réel
+
+6️⃣ ANALYSER LES RÉSULTATS:
+   - Ouvrir: ANALYSIS-GUIDE.md
+   - Documenter les métriques
+   - Comparer les trois clients (RestTemplate, Feign, WebClient)
+
+═════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION:
+   - QUICK-START.md → Guide rapide 5 étapes
+   - ANALYSIS-GUIDE.md → Interprétation des résultats
+   - DEPLOYMENT-CHECKLIST.md → Checklist complète
+   - USEFUL-COMMANDS.sh → Commandes utiles
+
+📊 URLs DE MONITORING:
+   - Eureka: http://localhost:8761
+   - Prometheus: http://localhost:9090
+   - Grafana: http://localhost:3000
+   - Service-Client: http://localhost:8080
+   - Service-Voiture: http://localhost:8081
+
+⏱️ ESTIMÉ:
+   - Eureka: 10 secondes
+   - Service-Voiture: 10 secondes
+   - Service-Client: 10 secondes
+   - Grafana: déjà en cours de démarrage
+
+   TOTAL: ~30 secondes pour avoir tout opérationnel
+
+═════════════════════════════════════════════════════════════
+
+💡 CONSEILS:
+   1. Ouvrez 4 terminaux PowerShell (un pour chaque service)
+   2. Démarrez Eureka d'abord
+   3. Puis les deux services
+   4. Vérifiez sur Eureka que tout est enregistré
+   5. Ensuite, lancez JMeter
+
+❓ PROBLÈME?
+   - Vérifier les ports: netstat -ano | findstr :8080
+   - Vérifier Eureka: http://localhost:8761
+   - Vérifier Prometheus: http://localhost:9090/targets
+   - Vérifier Grafana: http://localhost:3000
+
+═════════════════════════════════════════════════════════════
+
+Prêt? Démarrez Eureka Server d'abord! 🎯
+

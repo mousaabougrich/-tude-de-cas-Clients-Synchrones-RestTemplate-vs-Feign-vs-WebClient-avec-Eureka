@@ -1,0 +1,163 @@
+# Docker Compose Configuration for Performance Testing
+#
+# Ce fichier configure:
+# - Prometheus: Collecte et stockage des métriques
+# - Grafana: Visualisation des métriques
+#
+# Usage:
+#   docker-compose up -d    # Démarrer en arrière-plan
+#   docker-compose ps       # Vérifier le statut
+#   docker-compose logs     # Voir les logs
+#   docker-compose down     # Arrêter les services
+#   docker-compose down -v  # Arrêter et supprimer les données
+
+version: '3.8'
+
+services:
+  # Service Prometheus - Collecte des métriques
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    hostname: prometheus
+    ports:
+      - "9090:9090"  # UI Prometheus
+
+    volumes:
+      # Configuration Prometheus
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      # Données persistantes
+      - prometheus-data:/prometheus
+
+    # Options de démarrage Prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=7d'  # Garder les données 7 jours
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+      - '--web.enable-lifecycle'  # Permet rechargement de config via HTTP
+
+    # Politique de redémarrage
+    restart: unless-stopped
+
+    # Limites de ressources
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+    # Réseau
+    networks:
+      - monitoring
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9090/-/healthy"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    # Variables d'environnement
+    environment:
+      - TZ=Europe/Paris
+
+
+  # Service Grafana - Visualisation des métriques
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    hostname: grafana
+    ports:
+      - "3000:3000"  # UI Grafana
+
+    volumes:
+      # Provisioning de datasources et dashboards
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      # Dashboards JSON
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      # Données persistantes
+      - grafana-data:/var/lib/grafana
+
+    # Environnement Grafana
+    environment:
+      # Admin
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_DISABLE_BRUTE_FORCE_LOGIN_PROTECTION=false
+
+      # Utilisateurs
+      - GF_USERS_ALLOW_SIGN_UP=false
+
+      # Session
+      - GF_SESSION_PROVIDER=memory
+      - GF_SESSION_COOKIE_SECURE=false
+
+      # Datasources
+      - GF_DATASOURCES_DEFAULT_PROMETHEUS_URL=http://prometheus:9090
+
+      # Timezone
+      - GF_INSTALL_PLUGINS=
+      - TZ=Europe/Paris
+
+    # Politique de redémarrage
+    restart: unless-stopped
+
+    # Limites de ressources
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+    # Réseau
+    networks:
+      - monitoring
+
+    # Dépendance
+    depends_on:
+      prometheus:
+        condition: service_healthy
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+
+volumes:
+  # Volume pour les données Prometheus
+  prometheus-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./prometheus-data
+
+  # Volume pour les données Grafana
+  grafana-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./grafana-data
+
+
+networks:
+  # Réseau pour la communication entre conteneurs
+  monitoring:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+

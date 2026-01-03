@@ -1,0 +1,113 @@
+🔧 CORRECTION RAPIDE - PROMETHEUS NE VOIT PAS LES SERVICES
+
+===== PROBLÈME RÉSOLU =====
+
+❌ ERREUR PRÉCÉDENTE:
+"Error scraping target: Get "http://host.docker.internal:8080/actuator/prometheus": dial tcp: lookup host.docker.internal on 127.0.0.11:53: no such host"
+
+✅ SOLUTION APPLIQUÉE:
+J'ai changé la configuration Prometheus:
+- host.docker.internal:8080  →  localhost:8080
+- host.docker.internal:8081  →  localhost:8081
+
+Ce changement a été fait dans: prometheus.yml
+
+===== PROCHAINES ÉTAPES =====
+
+1️⃣ REDÉMARRER PROMETHEUS (DÉJÀ FAIT)
+   docker-compose restart prometheus
+
+   ✅ Attendre 10-15 secondes
+
+2️⃣ VÉRIFIER QUE PROMETHEUS VOIT LES SERVICES
+
+   a) Aller dans le navigateur:
+      http://localhost:9090
+
+   b) Cliquer sur: Status → Targets
+
+   c) Vérifier que vous voyez:
+      ✅ service-client       UP  (localhost:8080)
+      ✅ service-voiture      UP  (localhost:8081)
+
+   ⚠️ Si vous voyez encore "DOWN":
+      - Attendre 30 secondes de plus
+      - Rafraîchir la page (F5)
+      - Vérifier que les services Java sont bien lancés
+
+3️⃣ VÉRIFIER QUE GRAFANA AFFICHE LES DONNÉES
+
+   a) Aller sur http://localhost:3000
+
+   b) Créer un nouveau panel avec:
+      sum(rate(process_cpu_usage[1m])) by (service) * 100
+
+   c) Vous devez voir une courbe ! 📈
+
+4️⃣ LANCER JMETER
+
+   & "C:\Users\mousaab\Downloads\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\jmeter.bat"
+
+===== VÉRIFICATION RAPIDE =====
+
+Si tout fonctionne, vous devez voir:
+
+Prometheus:
+✅ http://localhost:9090/targets
+   - service-client: UP
+   - service-voiture: UP
+
+Grafana:
+✅ http://localhost:3000/dashboards
+   - Données en temps réel
+   - Courbes qui montent et descendent
+
+===== SI ÇA NE FONCTIONNE TOUJOURS PAS =====
+
+Essayez cette commande pour vérifier que les services répondent:
+
+```powershell
+# Depuis votre ordinateur
+curl http://localhost:8080/actuator/prometheus
+
+# Vous devez voir du texte avec des métriques (pas une erreur)
+```
+
+Si vous voyez une erreur "Connection refused":
+- Les services Java ne sont pas lancés
+- Relancez Service-Client et Service-Voiture
+
+===== FICHIER CORRIGÉ =====
+
+Le fichier prometheus.yml a été mis à jour.
+
+Contenu actuel:
+```yaml
+scrape_configs:
+
+  - job_name: 'service-client'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['localhost:8080']
+        labels:
+          service: 'service-client'
+          instance: 'service-client-1'
+
+  - job_name: 'service-voiture'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['localhost:8081']
+        labels:
+          service: 'service-voiture'
+          instance: 'service-voiture-1'
+```
+
+===== PROCHAINE ÉTAPE =====
+
+Allez vérifier maintenant sur:
+http://localhost:9090/targets
+
+Vous devez voir ✅ UP pour les deux services!
+
+😊 Bon courage!
+
