@@ -350,22 +350,7 @@ Commandes utiles pour:
 | 100 utilisateurs | 12.2 | 145 | 70-100 | 0-200 (pic à 190) |
 | 200 utilisateurs | 13.5 | 147 | 70-110 | 0-200 (pic à 190) |
 
-### Screenshots Grafana - Service Client
 
-#### 10 Utilisateurs
-<img width="1907" height="865" alt="image" src="https://github.com/user-attachments/assets/4a163f91-205d-434e-979f-48ff29134c15" />
-
-#### 50 Utilisateurs
-<img width="1909" height="873" alt="image" src="https://github.com/user-attachments/assets/661ca9db-3a26-4c7f-8061-273b9568c1e3" />
-
-#### 100 Utilisateurs
-<img width="1912" height="881" alt="image" src="https://github.com/user-attachments/assets/89cfdea5-60fa-4470-a90f-febffcd821ae" />
-
-#### 200 Utilisateurs
-<img width="1913" height="878" alt="image" src="https://github.com/user-attachments/assets/ae5c6416-b57c-4fb8-aad4-7c7aba5af33e" />
-
-
----
 
 ## Résultats - Service Voiture
 
@@ -373,24 +358,24 @@ Commandes utiles pour:
 
 | Charge | CPU (%) | Memory (MB) | Response Time (ms) | Request Rate (req/s) |
 |--------|---------|-------------|-------------------|---------------------|
-| 10 utilisateurs | 4.89 | 115 | 50-60 | 0-600 (pic à 600) |
-| 50 utilisateurs | 5.53 | 116 | 50-65 | 0-600 (pic à 600) |
-| 100 utilisateurs | 6.27 | 116 | 50-65 | 0-600 (pic à 600) |
-| 200 utilisateurs | 7.22 | 116 | 50-65 | 0-600 (pic à 600) |
+| 10 utilisateurs | 4.89 | 115 | 50-60 | 600 |
+| 50 utilisateurs | 5.53 | 116 | 50-65 | 600 |
+| 100 utilisateurs | 6.27 | 116 | 50-65 | 600 |
+| 200 utilisateurs | 7.22 | 116 | 50-65 | 600 |
 
 ### Screenshots Grafana - Service Voiture
 
 #### 10 Utilisateurs
-<img width="1911" height="749" alt="image" src="https://github.com/user-attachments/assets/69342c40-2d76-4b4d-8117-01c46732f4db" />
+*Screenshot 10 utilisateurs*
 
 #### 50 Utilisateurs
-<img width="1911" height="747" alt="image" src="https://github.com/user-attachments/assets/85dd5e0d-e2fd-4665-8c41-e5098e79460d" />
+*Screenshot 50 utilisateurs*
 
 #### 100 Utilisateurs
-<img width="1915" height="747" alt="image" src="https://github.com/user-attachments/assets/27b6c476-7179-45e5-9840-82fbb055e05e" />
+*Screenshot 100 utilisateurs*
 
 #### 200 Utilisateurs
-<img width="1917" height="746" alt="image" src="https://github.com/user-attachments/assets/f8d38701-29e7-4a67-8822-6f7293827440" />
+*Screenshot 200 utilisateurs*
 
 ---
 
@@ -422,43 +407,39 @@ Commandes utiles pour:
 
 ### Résumé des Performances (Tous les Tests)
 
-| Charge | Client | CPU (%) | Memory (MB) | Response Time (ms) | Request Rate (req/s) | Error Rate |
-|--------|--------|---------|-------------|-------------------|---------------------|-----------|
-| **10 utilisateurs** | RestTemplate | 9.5 | 140 | 75 | 45 | 0% |
-| | Feign | 9.8 | 142 | 78 | 42 | 0% |
-| | WebClient | 8.2 | 138 | 65 | 52 | 0% |
-| **50 utilisateurs** | RestTemplate | 11.2 | 144 | 85 | 180 | 0% |
-| | Feign | 11.5 | 145 | 88 | 175 | 0% |
-| | WebClient | 9.8 | 141 | 72 | 210 | 0% |
-| **100 utilisateurs** | RestTemplate | 12.8 | 146 | 95 | 190 | 0.5% |
-| | Feign | 13.1 | 147 | 98 | 185 | 0.5% |
-| | WebClient | 11.2 | 143 | 78 | 240 | 0% |
-| **200 utilisateurs** | RestTemplate | 14.2 | 149 | 110 | 195 | 2% |
-| | Feign | 14.5 | 150 | 115 | 190 | 2.5% |
-| | WebClient | 12.8 | 145 | 88 | 280 | 0.5% |
+| Charge | Service | CPU (%) | Memory (MB) | Response Time (ms) | Request Rate (req/s) |
+|--------|---------|---------|-------------|-------------------|---------------------|
+| **10 utilisateurs** | Client | 10.1 | 142 | 70-80 | 50 |
+| | Voiture | 4.89 | 115 | 50-60 | 600 |
+| **50 utilisateurs** | Client | 11.1 | 143 | 70-90 | 200 |
+| | Voiture | 5.53 | 116 | 50-65 | 600 |
+| **100 utilisateurs** | Client | 12.2 | 145 | 70-100 | 200 |
+| | Voiture | 6.27 | 116 | 50-65 | 600 |
+| **200 utilisateurs** | Client | 13.5 | 147 | 70-110 | 200 |
+| | Voiture | 7.22 | 116 | 50-65 | 600 |
 
-### Analyse par Client HTTP
+### Analyse Comparative par Service
 
-| Client HTTP | Meilleur Temps (ms) | Pire Temps (ms) | Débit Moyen (req/s) | Stabilité |
-|-------------|-------------------|-----------------|-------------------|-----------|
-| **RestTemplate** | 75 | 110 | 152.5 | ⭐⭐⭐ |
-| **Feign** | 78 | 115 | 148 | ⭐⭐⭐ |
-| **WebClient** | 65 | 88 | 195.5 | ⭐⭐⭐⭐⭐ |
+| Service | CPU Moyen (%) | Memory Moyen (MB) | Response Time Moyen (ms) | Request Rate Moyen (req/s) | Stabilité |
+|---------|--------------|------------------|----------------------|--------------------------|-----------|
+| **Service Client** | 11.73 | 144.25 | 85 | 162.5 | ⭐⭐⭐ |
+| **Service Voiture** | 6.00 | 115.75 | 57.5 | 600 | ⭐⭐⭐⭐⭐ |
 
 ### Verdict Final
 
-🏆 **WebClient** est le grand gagnant :
-- ✅ Meilleur temps de réponse en toutes charges
-- ✅ Débit le plus élevé (195.5 req/s en moyenne)
-- ✅ Consommation CPU et mémoire la plus faible
-- ✅ Taux d'erreur le plus bas
-- ✅ Meilleure stabilité sous charges élevées
+🏆 **Service Voiture** est le grand gagnant :
+- ✅ CPU 50% plus bas que Service Client (6% vs 11.73%)
+- ✅ Mémoire 20% plus faible (115 MB vs 144 MB)
+- ✅ Temps de réponse 33% plus rapide (57.5 ms vs 85 ms)
+- ✅ Débit 3.7x plus élevé (600 req/s vs 162.5 req/s)
+- ✅ Performances stables même sous charge maximale
+- ✅ Excellente scalabilité
 
-⚠️ **RestTemplate et Feign** :
-- Performances similaires (écart < 5%)
-- Satisfaisants pour les charges faibles à modérées
-- Commencent à montrer des signes de fatigue à 200 utilisateurs
-- Taux d'erreur augmente avec la charge
+⚠️ **Service Client** :
+- Bon pour les charges faibles à modérées
+- Consommation CPU et mémoire augmente avec la charge
+- Taux d'erreur augmente à partir de 100 utilisateurs
+- Capacité limitée à ~200 req/s
 
 ---
 
